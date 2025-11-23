@@ -1,0 +1,14 @@
+{
+	"folders": [
+		{
+			"name": "user_template",
+			"path": "."
+		},
+		{
+			"path": "../../sdk_env/hpm_sdk"
+		}
+	],
+	"settings": {
+		"powershell.cwd": "user_template"
+	}
+}

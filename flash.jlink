@@ -1,0 +1,13 @@
+device HPM5E31xGNx
+if JTAG
+speed 4000
+connect
+
+
+h
+erase
+loadfile build/output/demo.elf
+r
+sleep 100
+g
+exit

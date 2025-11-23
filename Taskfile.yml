@@ -1,0 +1,39 @@
+# https://taskfile.dev
+version: '3'
+
+vars:
+  BUILD_DIR: build
+  BOARD: kaiser_hpm5e00evk
+  ELF_FILE: '{{.BUILD_DIR}}/output/demo.elf'
+
+tasks:
+
+  clean:
+    desc: "Clean build files using cmake"
+    cmds:
+      - cmake --build {{.BUILD_DIR}} --target clean || true
+
+  configure:
+    desc: "Run cmake configure for HPM5E"
+    cmds:
+      - cmake -B {{.BUILD_DIR}} -G Ninja -DBOARD={{.BOARD}} user_app
+
+  build:
+    desc: "Build project"
+    deps: [configure]
+    cmds:
+      - cmake --build {{.BUILD_DIR}} -j
+
+  rebuild:
+    desc: "Clean and rebuild project"
+    deps: [clean]
+    cmds:
+      - task: build
+
+  flash:
+    desc: "Flash ELF to HPM5E target using J-Link"
+    cmds:
+      - '"D:\SEGGER\JLink_V840\JLink.exe" -device HPM5E31xGNx -if JTAG -speed 4000 -autoconnect 1 -CommanderScript flash.jlink'
+    sources: ["{{.ELF_FILE}}"]
+    
+    status: ["false"]
